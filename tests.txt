@@ -1,0 +1,81 @@
+По стандарту пароль 123, кнопка сброса 9
+
+rebar3 shell
+===> Verifying dependencies...
+===> Analyzing applications...
+===> Compiling code_lock_app
+Erlang/OTP 28 [erts-16.2] [source] [64-bit] [smp:20:20] [ds:20:20:10] [async-threads:1] [jit:ns]
+
+Eshell V16.2 (press Ctrl+G to abort, type help(). for help)
+Locked
+===> Booted code_lock_app
+
+После 3 попыток ввода неверного пароля получаем статус Suspended, программа отвечает ошибкой.
+
+1> code_lock:button(1).
+ok
+2> code_lock:button(1).
+ok
+3> code_lock:button(1).
+ok
+4> code_lock:button(1).
+ok
+5> code_lock:button(1).
+ok
+6> code_lock:button(1).
+ok
+7> code_lock:button(1).
+ok
+8> code_lock:button(1).
+ok
+9> code_lock:button(1).
+{error,suspended}
+Suspended
+10> code_lock:button(1).
+{error,suspended}
+Locked
+
+Проверяем правильный код [1,2,3]
+
+11> code_lock:button(1).
+ok
+12> code_lock:button(2).
+ok
+13> code_lock:button(3).
+ok
+Open
+
+Проверим смену кода.
+
+17> code_lock:change_code([4,5]).
+ok
+18> code_lock:button(9).
+Locked
+ok
+19> code_lock:button(4).
+ok
+20> code_lock:button(5).
+Open
+ok
+Locked
+
+Проверим возврат состояния в locked из suspended
+
+21> code_lock:button(7).
+ok
+22> code_lock:button(8).
+ok
+23> code_lock:button(9).
+ok
+24> code_lock:button(9).
+ok
+25> code_lock:button(9).
+ok
+26> code_lock:button(9).
+Suspended
+{error,suspended}
+Locked
+
+
+
+
